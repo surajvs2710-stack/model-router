@@ -1,0 +1,20 @@
+{
+  "providers": [
+    {
+      "name": "example-provider",
+      "base_url": "https://api.example.com/v1",
+      "key_env": "EXAMPLE_PROVIDER_API_KEY",
+      "default_model": "replace-with-model-id",
+      "free": false,
+      "privacy_tier": "standard"
+    },
+    {
+      "name": "local-example",
+      "base_url": "http://127.0.0.1:11434/v1",
+      "key_env": null,
+      "default_model": "replace-with-local-model-id",
+      "free": true,
+      "privacy_tier": "local"
+    }
+  ]
+}

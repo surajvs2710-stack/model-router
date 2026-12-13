@@ -1,0 +1,3 @@
+# Optional: only needed for the YAML provider config (--config / providers.yaml).
+# The JSON registry path uses the Python standard library only.
+PyYAML>=6

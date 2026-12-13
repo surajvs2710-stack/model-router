@@ -1,0 +1,21 @@
+# Model Router
+
+> Local, fail-closed control plane for OpenAI-compatible model providers.
+> Discovery is automatic; spending is not.
+
+Author: Suraj Singh. License: Apache-2.0.
+
+## Key files
+- router.py — the entire control plane (provider discovery, probing, ranking, routing, swarm DAGs, SQLite state)
+- bin/model-router — launcher
+- providers.example.json — placeholder provider registry (env-var names, never key values)
+- examples/tasks.example.json — swarm graph example
+- examples/benchmarks.example.jsonl — benchmark import format example
+- tests/test_router.py — unit tests (mock provider, no network)
+- docs/ARCHITECTURE.md — design and safety model
+
+## Safety invariants
+- Catalog probing != chat validation; CATALOG_ONLY is never routable.
+- Paid/unknown-price chat blocked without --allow-paid and positive --max-cost-usd.
+- Credentials by env-var name only; state stores HMAC fingerprints, never secrets/prompts/responses.
+- HTTPS only (localhost HTTP excepted); private-network and credential-bearing URLs blocked; no redirects.
